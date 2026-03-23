@@ -1,70 +1,146 @@
-# GitHub Codespaces ♥️ React
+# Whiskey Maturing Simulation
 
-Welcome to your shiny new Codespace running React! We've got everything fired up and running for you to explore React.
+A strategic turn-based economic simulation where players manage whiskey batches, casks, and the business of aging spirits over simulated time.
 
-You've got a blank canvas to work on from a git perspective as well. There's a single initial commit with the what you're seeing right now - where you go from here is up to you!
+**Status:** MVP in development
 
-Everything you do here is contained within this one codespace. There is no repository on GitHub yet. If and when you’re ready you can click "Publish Branch" and we’ll create your repository and push up your project. If you were just exploring then and have no further need for this code then you can simply delete your codespace and it's gone forever.
+**For architecture & design details, see [DESIGN.md](DESIGN.md)**
 
-This project was bootstrapped for you with [Vite](https://vitejs.dev/).
+## Quick Start
+
+### Prerequisites
+- Node.js 18+
+
+### Installation
+
+```bash
+npm install
+```
+
+### Running the Game
+
+```bash
+npm run dev
+# or
+npm start
+```
+
+Open [http://localhost:3000/](http://localhost:3000/) in your browser.
+
+The dev server reloads automatically on code changes.
+
+### Building for Production
+
+```bash
+npm run build
+npm run preview  # Test production build locally
+```
+
+## Project Structure
+
+```
+src/
+├── components/        # React UI components
+├── store/            # Zustand game state
+├── types/            # TypeScript interfaces
+└── utils/            # Pure functions (time, pricing, etc.)
+```
+
+## Game Basics
+
+### MVP Gameplay
+
+1. **Create batches** - Buy whiskey from market or create internally
+2. **Store in casks** - Age batches in different cask types
+3. **Advance time** - Click buttons to progress (weeks/months/seasons/years)
+4. **Monitor quality** - Watch batches improve then gradually degrade over time
+5. **Sell for profit** - Higher quality + longer age = higher market value
+
+### Starting Capital
+You begin with **£500** to invest in batches and casks.
+
+### Controls
+- **Week +1**, **Month +1**, **Season +1**, **Year +1** buttons for time progression
+- Turn-based system (no real-time progression)
+
+## Tech Stack
+
+- **Frontend**: React 18 + Vite + TypeScript
+- **State**: Zustand (lightweight, persistent)
+- **Storage**: localStorage (MVP), Supabase (future)
+- **Styling**: Inline styles (MVP), will use Tailwind + shadcn/ui later
 
 ## Available Scripts
 
-In the project directory, you can run:
+### Development
+```bash
+npm run dev        # Start dev server (port 3000)
+npm start          # Alias for dev
+npm run build      # Create production build
+npm run preview    # Preview production build locally
+npm run test       # Run tests in watch mode
+```
 
-### `npm start`
+## Project Phases
 
-We've already run this for you in the `Codespaces: server` terminal window below. If you need to stop the server for any reason you can just run `npm start` again to bring it back online.
+**Phase 1 (MVP):**
+- Single-player turns-based game
+- Basic batch & cask management
+- Simple quality evolution & pricing
+- localStorage persistence
 
-Runs the app in the development mode.\
-Open [http://localhost:3000/](http://localhost:3000/) in the built-in Simple Browser (`Cmd/Ctrl + Shift + P > Simple Browser: Show`) to view your running application.
+**Phase 2:**
+- Blending system (mix batches)
+- Flavor mechanics
+- Tuned economy
 
-The page will reload automatically when you make changes.\
-You may also see any lint errors in the console.
+**Phase 3:**
+- Supabase backend integration
+- Market exchange (sell between players)
+- Leaderboards
 
-### `npm test`
+**Phase 4:**
+- Competitions
+- Advanced hidden metrics
+- Multiplayer interactions
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Important Design Decisions
 
-### `npm run build`
+### Time System
+Turn-based only - no real-time progression. Player controls time advancement via buttons.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### State Management
+Zustand with localStorage persistence. All game state centralized in `src/store/gameStore.ts`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Supabase Readiness
+Architecture designed for easy migration to Supabase when multiplayer features are added. Currently client-side only.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Single-Player Foundation
+This is a single-player game with future multiplayer interactions limited to market exchanges and leaderboards.
 
-## Learn More
+## Documentation
 
-You can learn more in the [Vite documentation](https://vitejs.dev/guide/).
+- [DESIGN.md](DESIGN.md) - Architecture, game mechanics, phase planning
 
-To learn Vitest, a Vite-native testing framework, go to [Vitest documentation](https://vitest.dev/guide/)
+## Debugging
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**View game state:**
+```javascript
+// In browser console
+localStorage.getItem('whiskey-game-store')
+```
 
-### Code Splitting
+**Zustand DevTools:**
+Install [Redux DevTools extension](https://github.com/reduxjs/redux-devtools) for state inspection.
 
-This section has moved here: [https://sambitsahoo.com/blog/vite-code-splitting-that-works.html](https://sambitsahoo.com/blog/vite-code-splitting-that-works.html)
+## Next Steps
 
-### Analyzing the Bundle Size
+- [ ] Test full game loop end-to-end
+- [ ] Tune economy balance (pricing curves, starting capital)
+- [ ] Verify localStorage persistence
+- [ ] Phase 2: Implement blending mechanics
+- [ ] Add Tailwind + shadcn/ui styling
 
-This section has moved here: [https://github.com/btd/rollup-plugin-visualizer#rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer#rollup-plugin-visualizer)
+## License
 
-### Making a Progressive Web App
-
-This section has moved here: [https://dev.to/hamdankhan364/simplifying-progressive-web-app-pwa-development-with-vite-a-beginners-guide-38cf](https://dev.to/hamdankhan364/simplifying-progressive-web-app-pwa-development-with-vite-a-beginners-guide-38cf)
-
-### Advanced Configuration
-
-This section has moved here: [https://vitejs.dev/guide/build.html#advanced-base-options](https://vitejs.dev/guide/build.html#advanced-base-options)
-
-### Deployment
-
-This section has moved here: [https://vitejs.dev/guide/build.html](https://vitejs.dev/guide/build.html)
-
-### Troubleshooting
-
-This section has moved here: [https://vitejs.dev/guide/troubleshooting.html](https://vitejs.dev/guide/troubleshooting.html)
+See [LICENSE](LICENSE)
